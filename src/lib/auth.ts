@@ -104,7 +104,16 @@ export async function logAuditEvent({
 }
 
 // In-memory rate-limiter for demo/hackathon protection against spam
-const rateLimitMap = new Map<string, { count: number; firstSeen: number }>();
+function cleanupRateLimitMap() {
+  const now = Date.now();
+  const windowMs = 15 * 60 * 1000;
+
+  for (const [key, value] of rateLimitMap.entries()) {
+    if (now - value.firstSeen > windowMs) {
+      rateLimitMap.delete(key);
+    }
+  }
+}
 export function checkRateLimit(key: string, limit = 10, windowMs = 60000): { allowed: boolean; remaining: number } {
   const now = Date.now();
   const entry = rateLimitMap.get(key);
