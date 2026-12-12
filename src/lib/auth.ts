@@ -4,9 +4,13 @@ import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "./db";
 
-const JWT_SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || "caselens-aicte-hackathon-2026-super-secure-token-key-32chars"
-);
+const secret = process.env.JWT_SECRET;
+
+if (!secret) {
+  throw new Error("JWT_SECRET environment variable is required");
+}
+
+const JWT_SECRET = new TextEncoder().encode(secret);
 
 export const COOKIE_NAME = "caselens_auth_token";
 
