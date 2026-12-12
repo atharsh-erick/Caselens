@@ -100,9 +100,8 @@ $$\text{Weighted Score} = (0.40 \times \text{Text}) + (0.30 \times \text{Institu
 ## ⚡ Setup & Installation
 
 ### 1. Prerequisites
-- Node.js `v18+` or `v20+` or `v24+`
-- npm `10+`
-
+- Node.js v20 or later (LTS recommended)
+npm 10 or later
 ### 2. Install Dependencies
 ```bash
 npm install
