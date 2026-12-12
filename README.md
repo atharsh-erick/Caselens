@@ -112,7 +112,7 @@ npm install
 Copy `.env.example` to `.env`:
 ```env
 DATABASE_URL="file:./dev.db"
-JWT_SECRET="caselens-aicte-hackathon-2026-super-secure-token-key-32chars"
+JWT_SECRET="REPLACE_WITH_YOUR_RANDOM_SECRET""
 NEXT_PUBLIC_APP_NAME="CaseLens"
 NEXT_PUBLIC_APP_SUBTITLE="AICTE Case Monitoring System"
 NODE_ENV="development"
